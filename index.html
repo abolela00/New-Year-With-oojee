@@ -1,0 +1,354 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17131d">
+  <title>Dr / Jana Emad Elsayed — A year of wishes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="grain"></div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home">Dr/ Jana <span>✦</span></a>
+
+    <nav>
+      <a href="#wish">أمنيتك</a>
+      <a href="#moments">لحظات</a>
+      <a href="#little-things">وعودي</a>
+      <a href="#letter">رسالة</a>
+    </nav>
+
+    <button id="musicToggle" class="music-pill">
+      ♫ <span>تشغيل الموسيقى</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> A NEW YEAR, A NEW CHAPTER</p>
+
+        <p class="passport">Dr / Jana Emad Elsayed</p>
+
+        <h1>
+          سنة جديدة…
+          <br>
+          <em>وأمنيات تشبهك.</em>
+        </h1>
+
+        <p class="hero-sub">
+          في بداية سنة جديدة، حبيت أعملك مساحة صغيرة…
+          تحلمي فيها براحتك، وتسيبي أمنياتك للنور.
+        </p>
+
+        <button class="primary" id="enterBtn">
+          ابدئي الحكاية <span>←</span>
+        </button>
+
+        <div class="hero-foot">
+          <span>01 — 2027</span>
+          <span>MADE WITH LOVE, JUST FOR YOU</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="hero-photo">
+          <img src="jana1.jpeg" alt="Jana" onerror="this.onerror=null;this.src='jana1.jpg'">
+        </div>
+
+        <div class="floating-note note-top">كل سنة وإنتِ أجمل حكاية ♡</div>
+        <div class="floating-note note-bottom">your own little universe ✦</div>
+
+        <div class="sparkle s1">✧</div>
+        <div class="sparkle s2">✦</div>
+      </div>
+    </section>
+
+    <section class="intro reveal">
+      <p class="eyebrow">A LITTLE SPACE FOR YOU</p>
+
+      <h2>
+        مش مجرد سنة بتبدأ،
+        <br>
+        <em>دي فرصة لحاجات حلوة كتير.</em>
+      </h2>
+
+      <p>
+        اعملي قهوتك أو شايك، خدي نفس عميق،
+        وتعالي نبدأ السنة على مزاجك.
+      </p>
+    </section>
+
+    <section id="wish" class="wish-section reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 / YOUR WISH</p>
+          <h2>
+            اكتبي أمنيتك
+            <br>
+            <em>هنا يجنجونتي</em>
+          </h2>
+        </div>
+
+        <div class="wish-counter">
+          <strong id="wishCount">0</strong>
+          <span>أمنية اتكتبت</span>
+        </div>
+      </div>
+
+      <div class="wish-card">
+        <div class="wish-left">
+          <div class="moon">☾</div>
+
+          <p class="mini-label">DEAR JANA</p>
+
+          <h3>
+            إيه أكتر حاجة
+            <br>
+            نفسك تحققيها السنة دي؟
+          </h3>
+
+          <p>مفيش أمنية صغيرة… اكتبي اللي في قلبك زي ما هو.</p>
+
+          <textarea
+            id="wishInput"
+            maxlength="500"
+            placeholder="السنة دي أتمنى إن..."
+            aria-label="اكتبي أمنيتك"
+          ></textarea>
+
+          <div class="wish-actions">
+            <span id="charCount">0 / 500</span>
+            <button id="sendWish" class="primary">
+              احفظي أمنيتي <span>✧</span>
+            </button>
+          </div>
+
+          <p id="wishStatus" class="status" aria-live="polite"></p>
+        </div>
+
+        <div class="wish-right">
+          <div class="star-map">
+            <span>✦</span>
+            <span>·</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>·</span>
+            <span>✧</span>
+            <span>·</span>
+            <span>✦</span>
+            <div class="constellation">✧</div>
+          </div>
+
+          <p>
+            كل أمنية بتكتبيها
+            <br>
+            هي بداية احتمال جديد.
+          </p>
+        </div>
+      </div>
+
+      <div class="wishes-wall" id="wishesWall"></div>
+    </section>
+
+    <section id="moments" class="moments-section reveal">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 / LITTLE MOMENTS</p>
+          <h2>
+            تفاصيل صغيرة،
+            <br>
+            <em>ومكان كبير في القلب.</em>
+          </h2>
+        </div>
+
+        <p class="side-note">
+          في صور بتعدّي…
+          <br>
+          وفي صور بتفضل حكاية.
+        </p>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo-main">
+          <img src="jana1.jpeg" alt="Jana memory" onerror="this.onerror=null;this.src='jana1.jpg'">
+
+          <figcaption>
+            <span>THE WAY YOU LIGHT UP</span>
+            <b>في حاجات حلوة… بتبقى شبهك.</b>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-secondary">
+          <img src="jana2.jpeg" alt="Jana memory" onerror="this.onerror=null;this.src='jana2.jpg'">
+
+          <figcaption>
+            <span>ONE OF A KIND</span>
+            <b>تفصيلة حلوة في كل يوم.</b>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROMISES -->
+    <section id="little-things" class="little-things reveal">
+      <p class="eyebrow">03 / A FEW WORDS FROM MY HEART</p>
+
+      <h2>حاجات نفسي تفضلي فاكراها...</h2>
+
+      <p class="promises-intro">
+        مش مجرد كلام بيتقال في أول السنة...
+        دي حاجات نفسي أفضّل أعملها عشان أشوفك دايمًا مبسوطة. ♥
+      </p>
+
+      <div class="promise-grid">
+
+        <article>
+          <span>01</span>
+          <h3>هفضل أسمعك</h3>
+          <p>
+            في عز كلامك، وفي سكوتك كمان...
+            هفضل مهتم أعرف إيه اللي جواكي،
+            وأكون الشخص اللي تقدري تحكيله من غير ما تفكري مرتين.
+          </p>
+        </article>
+
+        <article>
+          <span>02</span>
+          <h3>هفضل أختار فرحتك</h3>
+          <p>
+            هفضل أدور على ألف طريقة أخلي يومك أحلى،
+            وأفرح بنجاحك كأنه نجاحي،
+            وأفتخر بيكي في كل خطوة بتاخديها.
+          </p>
+        </article>
+
+        <article>
+          <span>03</span>
+          <h3>هنفضل نعمل ذكريات</h3>
+          <p>
+            نفسي السنة دي تكون مليانة حكايات نحكيها بعدين،
+            وضحك نفتكره، وصور نرجعلها،
+            ولحظات بسيطة تبقى من أجمل أيام عمرنا.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="promise-ending">
+        ومهما اتغيرت السنين، أتمنى أفضل سبب صغير من أسباب ابتسامتك. ♥
+      </p>
+    </section>
+
+    <section id="letter" class="letter-section reveal">
+      <p class="eyebrow">04 / A LETTER FOR YOU</p>
+
+      <div class="letter-paper">
+        <div class="letter-stamp">M ♥ J</div>
+
+        <p class="letter-date">بداية سنة جديدة — 2027</p>
+
+        <h2>إلى جنجونتي،</h2>
+
+        <div class="letter-body">
+          <p>عايز اقولك انك مش مجرد بنت بحبها انتي الحياه اللي اتمنيتها من سنين انتي الحلم اللي صحيت عليه ولقيته قدامي انتي الأمان اللي قلبي ارتاح فيه والدفا اللي حس بيه انتي أجمل واحلي واطعم من كل الكلام اللي بيتقال واحن من كل حضن اتخيلته انتي مش بس حبيبتي انتي دنيتي انتي روحي انتي ملاكي اللي ربنا بعتهولي من أول ما عرفتك وانا مش زي زمان كل حاجه بقت ليها طعم تاني الضحكه بقت من القلب والدنيا بقت فيها أمل بقيت بصحى وانا مبسوط عشان انتي في حياتي بقيت بحب اليوم اللي بيعدي وانتي فيه بقيت بضحك على حاجات بسيطة لان وجودك بيكفيني بقيت بدعي من قلبي انك تفضلي معايا العمر كله انتي اللي غيرتيني للأحسن انتي اللي خليتيني أعرف يعني اي حب حقيقي انتي النور اللي دخل قلبي ومفارقنيش ♥️♥️</p>
+
+          <p>لما بشوفك بضحك من غير ما أحس لما بسمع صوتك بتهدى كل حاجة لما تبعتيلي مسدج قلبي بيرقص بجد ويالهوي بقي لما تقوليلي بحبك دي يخرااااابيييي بحس اني أسعد إنسان ف الدنيا دي بجد 😂♥️♥️♥️♥️</p>
+
+          <p>انتي كل حاجه حلوة حصلتلي انتي اللي بخاف عليها من الهوا انتي اللي بحس اني مش عايز منها غير رضاها انا بحب كل تفاصيلك بحب صوتك بحب ضحكتك بحب عصبيتك بحب طريقتك وانتي شبه الأطفال يصغننه انتي 😂♥️♥️</p>
+
+          <p>بحب لما بتغيري عليا بحب عيونك اللي مشوفتش زيهم بجد بحب خوفك عليا ب اهتمامك بيا انتي سبب ضحكتي انتي سندي ف الحياه دي وضهري اللي بتسند عليه بجد انتي اللي قلبي بيدق عشانك كل ثانيه انتي بتملي حياتي فرحه وضحكة حقيقية من القلب لان بجد انتي ملاك نزل عشاني انتي هدية ربنا ليا انا كل يوم بدعى انك تفضلي ليا كل يوم بشكر ربنا أنك في حياتي كل يوم بحبك أكتر كل ثانيه بتمر وانتي فيها بتكون أغلى من اللي قبلها♥️🫂</p>
+
+          <p>انتي الشخص اللي بدعي يفضل معايا لاخر العمر انتي اللي نفسي أعيش معاكي كل لحظه انتي اللي بستني اسمع صوتك كل يوم وكانها أول مرة انتي الحب اللي مستحيل يتكرر بجد ♥️♥️ بدعي ربنا يجمعني بيكي علي خير يارب إن شاء الله ويحفظك ليا ينور عيني انتي ويحققلك كل اللي نفسك فيه يارب يبطتي وافضل دائما مفرحك علطول ♥️♥️♥️</p>
+
+          <p>كان نفسي ابقي صاحي وانا شايف الضحكه علي وشك وانتي بتقرأي الكلام دا بس يلا بقي عادي هبقي احلم بيها 😂♥️ مرضيتش اقولك اني هبعتلك حاجه زي كدا عشان تبقي مفاجاه 🙂♥️</p>
+
+          <p class="letter-end">بموت فيكي اوي بجد 😍😍😍</p>
+        </div>
+
+        <div class="signature">من مصطفى <span>♥</span></div>
+      </div>
+    </section>
+
+    <section class="finale reveal">
+      <div class="final-stars">✦　·　✧　·　✦</div>
+
+      <p class="eyebrow">THE BEST IS YET TO COME</p>
+
+      <h2>
+        سنة حلوة عليكي
+        <br>
+        <em>يا أجمل اوجي.</em>
+      </h2>
+
+      <p>يا رب تكون سنة مليانة راحة ونجاح وضحك وأمنيات بتتحقق.</p>
+
+      <button id="surpriseBtn" class="outline">
+        اضغطي للمفاجأة ✧
+      </button>
+
+      <p id="surpriseText" class="surprise-text" hidden>
+        ولو السنة دي فيها ألف بداية… ف انتي احلي بدايه 
+      </p>
+    </section>
+  </main>
+
+  <section class="music-section reveal">
+    <p class="eyebrow">05 / OUR SONG</p>
+
+    <h2>خلي الأغنية تكمل الحكاية.</h2>
+
+    <p>دايمًا معاك — تامر حسني</p>
+
+    <div class="video-wrap">
+      <iframe
+        id="ytFrame"
+        title="دايمًا معاك - تامر حسني"
+        src="https://www.youtube-nocookie.com/embed/YfPWKuVwiRQ?enablejsapi=1&autoplay=0&playsinline=1&rel=0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <footer>
+    <span>Dr/Jana</span>
+    <p>MADE FOR JANA · 2027</p>
+    <span>♡</span>
+  </footer>
+
+  <div class="music-dock">
+    <div class="music-meta">
+      <span class="equalizer">♫</span>
+
+      <div>
+        <b>دايمًا معاك</b>
+        <small>تامر حسني · YouTube</small>
+      </div>
+    </div>
+
+    <button id="dockPlay" aria-label="تشغيل أو إيقاف الموسيقى">▶</button>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
