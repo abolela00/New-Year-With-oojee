@@ -1,12 +1,24 @@
+
 const $ = (selector) => document.querySelector(selector);
 
-// Supabase project
+// بيانات مشروع Supabase القديم
 const SUPABASE_URL = "https://wzaoimbbdhbeoneafuao.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_qbxPd5wl8YR4RH2z63ywwA_hs7zTLSN";
 
 let db = null;
 let player = null;
 let musicOn = false;
+
+// تهيئة Supabase
+if (window.supabase?.createClient) {
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+  );
+  console.log("Supabase client initialized");
+} else {
+  console.error("Supabase library was not loaded.");
+}
 
 // YouTube Player
 window.onYouTubeIframeAPIReady = () => {
@@ -20,9 +32,8 @@ window.onYouTubeIframeAPIReady = () => {
   });
 };
 
-// Music controls
 function playMusic() {
-  if (!player || !player.playVideo) {
+  if (!player?.playVideo) {
     toast("الأغنية لسه بتحمّل… جربي تاني بعد لحظات 🎵");
     return;
   }
@@ -30,7 +41,6 @@ function playMusic() {
   player.unMute();
   player.setVolume(55);
   player.playVideo();
-
   musicOn = true;
   updateMusicButtons();
 }
@@ -49,72 +59,60 @@ function toggleMusic() {
 }
 
 function updateMusicButtons() {
-  $("#musicToggle span").textContent = musicOn
-    ? "إيقاف الموسيقى"
-    : "تشغيل الموسيقى";
+  const musicToggle = $("#musicToggle span");
+  const dockPlay = $("#dockPlay");
 
-  $("#dockPlay").textContent = musicOn ? "Ⅱ" : "▶";
-}
+  if (musicToggle) {
+    musicToggle.textContent = musicOn
+      ? "إيقاف الموسيقى"
+      : "تشغيل الموسيقى";
+  }
 
-$("#musicToggle").addEventListener("click", toggleMusic);
-$("#dockPlay").addEventListener("click", toggleMusic);
-
-// Enter website
-$("#enterBtn").addEventListener("click", () => {
-  $("#home").classList.add("entered");
-
-  playMusic();
-
-  $("#wish").scrollIntoView({
-    behavior: "smooth"
-  });
-
-  toast("أهلًا بيكي في سنتك الجديدة يا جنى ♡");
-});
-
-// Toast messages
-function toast(message) {
-  const element = $("#toast");
-
-  element.textContent = message;
-  element.classList.add("show");
-
-  clearTimeout(toast.timer);
-
-  toast.timer = setTimeout(() => {
-    element.classList.remove("show");
-  }, 3000);
-}
-
-// Connect Supabase
-if (window.supabase) {
-  try {
-    db = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
-    );
-
-    console.log("Supabase connected");
-  } catch (error) {
-    console.error("Supabase connection error:", error);
+  if (dockPlay) {
+    dockPlay.textContent = musicOn ? "Ⅱ" : "▶";
   }
 }
 
-// Local storage fallback
+$("#musicToggle")?.addEventListener("click", toggleMusic);
+$("#dockPlay")?.addEventListener("click", toggleMusic);
+
+$("#enterBtn")?.addEventListener("click", () => {
+  $("#home")?.classList.add("entered");
+  playMusic();
+
+  $("#wish")?.scrollIntoView({ behavior: "smooth" });
+  toast("أهلًا بيكي في سنتك الجديدة يا جنى ♡");
+});
+
+// رسائل التنبيه
+function toast(message) {
+  const el = $("#toast");
+  if (!el) return;
+
+  el.textContent = message;
+  el.classList.add("show");
+
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3000);
+}
+
+// التخزين المحلي كنسخة احتياطية
 const localKey = "jana_2027_wishes_preview";
 
 function getLocalWishes() {
   try {
-    return JSON.parse(
-      localStorage.getItem(localKey) || "[]"
-    );
+    return JSON.parse(localStorage.getItem(localKey) || "[]");
   } catch {
     return [];
   }
 }
 
-// Display a wish
 function renderWish(wish, date) {
+  const wall = $("#wishesWall");
+  if (!wall) return;
+
   const card = document.createElement("article");
   card.className = "wish-item";
 
@@ -125,11 +123,10 @@ function renderWish(wish, date) {
   body.textContent = wish;
 
   card.append(small, body);
-
-  $("#wishesWall").prepend(card);
+  wall.prepend(card);
 }
 
-// Load saved local wishes
+// عرض الأمنيات المحفوظة على الجهاز الحالي
 async function loadWishes() {
   const items = getLocalWishes();
 
@@ -137,24 +134,36 @@ async function loadWishes() {
     renderWish(item.wish, item.date);
   });
 
-  $("#wishCount").textContent = items.length;
+  const count = $("#wishCount");
+  if (count) count.textContent = items.length;
 }
 
-// Character counter
-$("#wishInput").addEventListener("input", (event) => {
-  $("#charCount").textContent =
-    `${event.target.value.length} / 500`;
+// عداد الحروف
+$("#wishInput")?.addEventListener("input", (event) => {
+  const counter = $("#charCount");
+
+  if (counter) {
+    counter.textContent = `${event.target.value.length} / 500`;
+  }
 });
 
-// Save a wish
-$("#sendWish").addEventListener("click", async () => {
+// حفظ الأمنية في Supabase
+$("#sendWish")?.addEventListener("click", async () => {
   const input = $("#wishInput");
-  const wish = input.value.trim();
   const status = $("#wishStatus");
   const button = $("#sendWish");
 
+  if (!input || !status || !button) return;
+
+  const wish = input.value.trim();
+
   if (!wish) {
     status.textContent = "اكتبي أمنيتك الأول يا جنى ✨";
+    return;
+  }
+
+  if (wish.length > 500) {
+    status.textContent = "الأمنية لازم تكون أقل من 500 حرف.";
     return;
   }
 
@@ -163,25 +172,23 @@ $("#sendWish").addEventListener("click", async () => {
 
   let savedOnline = false;
 
-  // Save to Supabase
-  if (db) {
-    try {
-      const { error } = await db
-        .from("jana_wishes")
-        .insert({ wish });
-
-      if (!error) {
-        savedOnline = true;
-      } else {
-        console.error("Supabase save error:", error);
-      }
-    } catch (error) {
-      console.error("Save error:", error);
+  try {
+    if (!db) {
+      throw new Error("Supabase is not initialized");
     }
-  }
 
-  // Local fallback if online saving fails
-  if (!savedOnline) {
+    const { error } = await db
+      .from("jana_wishes")
+      .insert([{ wish }]);
+
+    if (error) throw error;
+
+    savedOnline = true;
+    console.log("Wish saved successfully in Supabase");
+  } catch (error) {
+    console.error("Supabase save error:", error);
+
+    // لو الحفظ أونلاين فشل، نحفظ على الجهاز
     const items = getLocalWishes();
 
     items.push({
@@ -189,45 +196,49 @@ $("#sendWish").addEventListener("click", async () => {
       date: new Date().toLocaleDateString("ar-EG")
     });
 
-    localStorage.setItem(
-      localKey,
-      JSON.stringify(items)
-    );
+    localStorage.setItem(localKey, JSON.stringify(items));
   }
 
-  // Display the new wish
-  renderWish(
-    wish,
-    new Date().toLocaleDateString("ar-EG")
-  );
+  const date = new Date().toLocaleDateString("ar-EG");
 
-  $("#wishCount").textContent =
-    Number($("#wishCount").textContent) + 1;
+  renderWish(wish, date);
+
+  const count = $("#wishCount");
+  if (count) {
+    count.textContent = Number(count.textContent || 0) + 1;
+  }
 
   input.value = "";
-  $("#charCount").textContent = "0 / 500";
+
+  const charCount = $("#charCount");
+  if (charCount) charCount.textContent = "0 / 500";
 
   status.textContent = savedOnline
     ? "أمنيتك اتحفظت ووصلت للمكان الصح ♡"
-    : "اتحفظت على الجهاز ده. راجعي اتصال Supabase لو عايزاها تتحفظ أونلاين.";
+    : "اتحفظت على الجهاز ده. حاولي تاني لما الاتصال يرجع.";
 
   button.disabled = false;
 });
 
-// Surprise button
-$("#surpriseBtn").addEventListener("click", () => {
-  $("#surpriseText").hidden = false;
+// المفاجأة
+$("#surpriseBtn")?.addEventListener("click", () => {
+  const surpriseText = $("#surpriseText");
+  const surpriseBtn = $("#surpriseBtn");
 
-  $("#surpriseBtn").textContent =
-    "المفاجأة ليكي دايمًا ♡";
+  if (surpriseText) {
+    surpriseText.hidden = false;
+    surpriseText.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
 
-  $("#surpriseText").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+  if (surpriseBtn) {
+    surpriseBtn.textContent = "المفاجأة ليكي دايمًا ♡";
+  }
 });
 
-// Scroll animations
+// تأثير ظهور العناصر
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -237,14 +248,12 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  {
-    threshold: 0.12
-  }
+  { threshold: 0.12 }
 );
 
 document.querySelectorAll(".reveal").forEach((element) => {
   observer.observe(element);
 });
 
-// Initialize
+// تشغيل الموقع
 loadWishes();
